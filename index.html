@@ -48,12 +48,55 @@
   .seat.bk{cursor:not-allowed} .seat.bk rect.b{fill:var(--booked);stroke:var(--booked)} .seat.bk text{fill:#fff}
   .seat.bk rect.k{fill:#9a1b1b}
   .seat.bk:hover rect.b{fill:var(--booked)}
+  .seat.nb{cursor:not-allowed} .seat.nb rect.b{fill:#1a1a1a;stroke:#1a1a1a} .seat.nb text{fill:#9e9e9e} .seat.nb rect.k{fill:#000}
+  .seat.nb:hover rect.b{fill:#1a1a1a}
+  .sw.nb{background:#1a1a1a;border-color:#1a1a1a}
   .seat.hd{cursor:not-allowed} .seat.hd rect.b{fill:#ff9800;stroke:#ff9800} .seat.hd text{fill:#fff} .seat.hd rect.k{fill:#b26a00}
   .seat.hd:hover rect.b{fill:#ff9800}
   .sw.hd{background:#ff9800;border-color:#ff9800}
   .paynote{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
   .paynote b{color:#2b6cb0}
-  .testbar{background:#fff3c4;color:#5a4300;border:1px dashed #c9a400;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px;display:none}
+  .infobar{background:#eef6ff;color:#1d3f66;border:1px solid #b9d6f5;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-bottom:10px;line-height:1.5}
+  .paybox{text-align:center}
+  .payamt{font-size:34px;font-weight:800;color:var(--maroon);line-height:1.1}
+  .payamt small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+  .timer{display:inline-block;background:#fff3e0;color:#b45309;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;margin:6px 0}
+  .upiqr{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px;margin:6px auto}
+  .upiqr svg{width:220px;height:220px;display:block}
+  .apps{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .upiid{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--paper);border-radius:10px;padding:8px 10px;margin:6px 0;font-family:Consolas,monospace;font-size:16px;font-weight:700}
+  .upiid button{font:inherit;font-size:12px;font-family:inherit;border:1px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:8px;padding:4px 8px;cursor:pointer}
+  .payee{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .upibtn{display:block;background:#5f259f;color:#fff;text-decoration:none;border-radius:12px;padding:12px;font-weight:800;margin:8px 0}
+  .steps{text-align:left;background:#faf7f1;border-radius:12px;padding:10px 12px 10px 30px;font-size:13.5px;margin:10px 0}
+  .steps li{margin:3px 0}
+  .utrbox{text-align:left}
+  .utrbox input{font-family:Consolas,monospace;font-size:17px;letter-spacing:1px;text-transform:uppercase}
+  .stcard{border-radius:14px;padding:14px;text-align:center;margin-bottom:10px}
+  .stcard b{display:block;font-size:20px;margin-bottom:4px}
+  .st-pend{background:#fff3e0;border:1.5px solid #ffb74d;color:#7a4500}
+  .st-ok{background:#e8f5e9;border:1.5px solid #81c784;color:#1b5e20}
+  .st-bad{background:#ffebee;border:1.5px solid #e57373;color:#8a1c12}
+  .prov{position:relative;border:2px dashed #ef6c00;border-radius:14px;overflow:hidden;background:#fff;margin-bottom:10px}
+  .prov .ph{background:#ef6c00;color:#fff;text-align:center;padding:9px}
+  .prov .ph b{display:block;font-size:17px}
+  .prov .ph span{font-size:11.5px;opacity:.95}
+  .prov .tb{padding:12px 14px;position:relative}
+  .prov .bid{text-align:center;font-family:Consolas,monospace;font-size:30px;font-weight:800;letter-spacing:3px;color:#b45309;border:1.5px dashed #ef6c00;border-radius:10px;padding:6px;margin:6px 0 10px}
+  .prov .badge{display:inline-block;background:#fff3e0;color:#b45309;border:1px solid #ffb74d;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12.5px}
+  .prov .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:46px;font-weight:800;color:rgba(239,108,0,.08);transform:rotate(-24deg)}
+  .prov .tnote{border-top:1px dashed #ffb74d;color:#7a4500;padding:8px 14px;font-size:12.5px;text-align:center}
+  .pass{border:2px solid var(--maroon);border-radius:14px;overflow:hidden;margin-bottom:12px;page-break-inside:avoid;background:#fff}
+  .pass .ph{background:var(--maroon);color:#fff;text-align:center;padding:8px}
+  .pass .ph b{color:#ffd400;display:block;font-size:16px}
+  .pass .ph span{font-size:11.5px;opacity:.9}
+  .pass .pb{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;padding:10px}
+  .pass .pb svg{width:150px;height:150px}
+  .pass .seatbig{font-size:30px;font-weight:800;color:var(--maroon);line-height:1}
+  .pass .pd{font-size:13px;line-height:1.55}
+  .pass .pc{font-family:Consolas,monospace;font-size:12px;color:var(--muted)}
+  .pass .used{color:#b45309;font-weight:700}
+  @media(max-width:420px){.pass .pb{grid-template-columns:120px 1fr}.pass .pb svg{width:120px;height:120px}}
   .eticket .qr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px 0 10px}
   .eticket .qr svg{width:180px;height:180px;background:#fff;padding:6px;border:1px solid var(--line);border-radius:10px}
   .eticket .qr small{color:var(--muted);font-size:11.5px}
@@ -215,11 +258,12 @@
   <h2 class="sectitle" id="booking">आसन निवडा व तिकीट बुक करा</h2>
   <div class="bar1">
     <select id="showSel" aria-label="प्रयोग निवडा"><option>प्रयोग लोड होत आहे…</option></select>
-    <button class="linkbtn" type="button" onclick="openFind()">माझे तिकीट शोधा</button>
+    <button class="linkbtn" type="button" onclick="openFind()">माझे तिकीट / ई-पास शोधा</button>
+    <button class="linkbtn" type="button" id="myBkBtn" style="display:none" onclick="openMyBooking()">माझी शेवटची बुकिंग</button>
     <span class="status" id="status">जोडणी होत आहे…</span>
   </div>
 
-  <div class="testbar" id="testbar">⚠ चाचणी मोड (Razorpay TEST keys): खरे पैसे कापले जाणार नाहीत. प्रत्यक्ष विक्रीपूर्वी LIVE keys लावा.</div>
+  <div class="infobar">💳 पेमेंट थेट UPI द्वारे (PhonePe, Google Pay, Paytm, BHIM). पैसे भरल्यानंतर UTR / ट्रान्झॅक्शन आयडी टाका. आयोजकांनी पेमेंट पडताळल्यानंतर प्रत्येक आसनासाठी स्वतंत्र QR ई-पास मिळेल.</div>
   <div class="legend" id="legend"></div>
 
   <div class="mapbox">
@@ -292,17 +336,42 @@
         <div class="err" id="err"></div>
         <div class="acts">
           <button class="btn ghost" type="button" onclick="closeModal('bookModal')">+ आणखी आसने निवडा</button>
-          <button class="btn" type="submit" id="confirmBtn">पेमेंट करा</button>
+          <button class="btn" type="submit" id="confirmBtn">पुढे: पेमेंट करा</button>
         </div>
-        <div class="paynote">🔒 सुरक्षित पेमेंट: <b>UPI</b> · डेबिट / क्रेडिट कार्ड · नेट बँकिंग · वॉलेट (Razorpay) · <button type="button" class="linkbtn" style="font-size:12.5px;padding:0" onclick="openSafety()">पेमेंट सुरक्षा माहिती</button></div>
+        <div class="paynote">पुढील पायरी: <b>UPI QR / UPI आयडी</b>वर पेमेंट → UTR टाका → पडताळणी → QR ई-पास · <button type="button" class="linkbtn" style="font-size:12.5px;padding:0" onclick="openSafety()">पेमेंट सुरक्षा माहिती</button></div>
       </form>
     </div>
+    <div id="payStep" style="display:none" class="paybox">
+      <h2>UPI द्वारे पेमेंट करा</h2>
+      <div class="sub" id="payInfo"></div>
+      <div class="payamt" id="payAmt"></div>
+      <div class="timer" id="payTimer"></div>
+      <div><div class="upiqr" id="payQr"></div></div>
+      <div class="apps">PhonePe · Google Pay · Paytm · BHIM किंवा कोणत्याही UPI ॲपने स्कॅन करा</div>
+      <div class="upiid"><span id="payUpi"></span><button type="button" onclick="copyText(S.pay.upiId, this)">कॉपी</button></div>
+      <div class="payee">ॲपमध्ये प्राप्तकर्त्याचे नाव: <b id="payPayee"></b></div>
+      <a class="upibtn" id="payBtn" href="#">📱 मोबाईलवरील UPI ॲपने पैसे भरा</a>
+      <ol class="steps">
+        <li>वर दाखवलेली <b>अचूक रक्कम</b> भरा (QR मध्ये रक्कम आधीच भरलेली आहे).</li>
+        <li>पेमेंट झाल्यावर UPI ॲपमधील व्यवहार तपशीलात <b>UTR / UPI Ref. No. (१२ अंकी)</b> किंवा Transaction ID दिसेल, तो कॉपी करा.</li>
+        <li>तो खाली टाकून "UTR सबमिट करा" दाबा. वेळ संपण्यापूर्वी UTR टाकणे आवश्यक आहे.</li>
+      </ol>
+      <div class="utrbox">
+        <div class="f"><label for="utr">UTR / ट्रान्झॅक्शन आयडी *</label><input id="utr" maxlength="35" autocomplete="off" placeholder="उदा. 412345678901"></div>
+        <div class="err" id="perr"></div>
+        <div class="acts">
+          <button class="btn ghost" type="button" onclick="cancelHold()">बुकिंग रद्द करा</button>
+          <button class="btn" type="button" id="utrBtn" onclick="sendUtr()">UTR सबमिट करा</button>
+        </div>
+      </div>
+    </div>
     <div id="bookDone" style="display:none">
-      <p class="ok">✔ पेमेंट यशस्वी! आपले ई-तिकीट तयार आहे.</p>
+      <div id="statusBox"></div>
       <div id="ticketPrint"></div>
       <div class="share" id="shareBox"></div>
       <div class="acts">
-        <button class="btn ghost" type="button" onclick="window.print()">प्रिंट / सेव्ह करा</button>
+        <button class="btn ghost" type="button" id="dlBtn" style="display:none" onclick="downloadProvisional()">📥 डाउनलोड (PNG)</button>
+        <button class="btn ghost" type="button" id="printBtn" onclick="window.print()">प्रिंट / सेव्ह करा</button>
         <button class="btn" type="button" onclick="closeModal('bookModal')">ठीक आहे</button>
       </div>
     </div>
@@ -312,10 +381,10 @@
 <!-- find ticket popup -->
 <div class="modal" id="findModal">
   <div class="sheet">
-    <h2>माझे तिकीट शोधा</h2>
+    <h2>माझे तिकीट / ई-पास शोधा</h2>
     <div class="sub">बुकिंग आयडी आणि बुकिंग करताना दिलेला मोबाईल क्रमांक लिहा.</div>
     <form onsubmit="findTicket(event)">
-      <div class="f"><label for="fid">बुकिंग आयडी</label><input id="fid" required placeholder="KAF…"></div>
+      <div class="f"><label for="fid">बुकिंग आयडी</label><input id="fid" required placeholder="उदा. E5"></div>
       <div class="f"><label for="fmob">मोबाईल क्रमांक</label><input id="fmob" required inputmode="numeric" maxlength="10"></div>
       <div class="err" id="ferr"></div>
       <div class="acts">
@@ -338,7 +407,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    ===================================================================== */
 var API_URL = 'https://script.google.com/macros/s/AKfycbxXpTX9r7XrMZcAbBl8f14vWGvaKXXkIsSR5kahpN0xCidOJ8d95NmdaDvIbGX0WpEv/exec';
 
-/* Organiser contact shown in the policy page and on tickets (needed for Razorpay website approval). */
+/* Organiser contact shown in the policy pages (fill in phone / e-mail). */
 var CONTACT = {
   name:  'अखिल भारतीय मराठी नाट्य परिषद',
   place: 'कवी अनंत फंदी नाट्यगृह, नगरपरिषद, संगमनेर, जि. अहिल्यानगर',
@@ -350,7 +419,7 @@ var CONTACT = {
 var GEOM = 'B:1,585.6,422.6;2,575.3,430.4;3,564.3,438.2;4,553.8,444.1;5,542.9,450.6;6,531.5,456.1;7,520.2,461.6;8,508.5,465.7;9,460.4,477.1;10,449.2,479.1;11,437.2,480.4;12,425.2,481.3;13,413.0,481.6;14,401.0,481.5;15,388.4,480.8;16,376.3,479.5;17,363.0,476.7;18,316.5,465.2;19,304.8,460.5;20,293.2,455.5;21,282.0,449.8;22,270.9,443.7;23,260.1,437.1;24,249.7,430.0;25,240.3,423.1|C:1,611.6,425.8;2,601.9,434.2;3,591.3,442.7;4,581.2,449.2;5,570.8,456.5;6,559.9,462.7;7,549.0,469.0;8,537.5,473.8;9,526.6,478.8;10,516.2,483.7;11,468.3,497.2;12,456.3,498.2;13,444.2,499.8;14,431.6,500.6;15,419.5,500.7;16,406.9,501.0;17,393.9,500.6;18,381.6,499.5;19,369.2,498.0;20,357.0,495.9;21,309.8,483.0;22,298.4,477.9;23,287.1,472.8;24,275.7,467.7;25,264.6,462.0;26,253.8,455.6;27,243.1,448.6;28,232.9,441.3;29,222.8,433.6;30,213.7,426.0|D:1,637.9,428.0;2,628.6,437.0;3,618.6,446.1;4,608.9,453.4;5,599.0,461.1;6,588.4,468.0;7,577.9,474.9;8,566.9,480.6;9,556.2,486.2;10,546.2,491.6;11,532.0,497.0;12,519.2,501.9;13,472.3,513.3;14,460.2,515.6;15,447.9,517.4;16,435.2,518.5;17,423.3,519.9;18,410.5,519.6;19,398.6,520.4;20,386.6,518.2;21,374.2,517.0;22,361.9,515.4;23,349.6,513.2;24,305.5,501.5;25,294.6,495.6;26,282.2,492.4;27,271.5,487.0;28,260.1,480.6;29,248.1,474.2;30,237.1,468.1;31,228.1,461.4;32,218.1,453.7;33,208.4,446.3;34,198.8,437.9;35,188.1,428.2|E:1,652.1,440.9;2,642.9,450.0;3,633.1,459.3;4,623.5,466.6;5,613.7,474.6;6,603.2,481.5;7,592.7,488.6;8,581.8,494.4;9,571.2,500.1;10,561.1,505.5;11,547.1,511.1;12,534.5,516.3;13,524.4,520.4;14,480.4,531.6;15,469.2,533.6;16,456.8,535.2;17,444.2,537.0;18,432.1,537.8;19,419.5,538.2;20,406.4,538.0;21,394.2,537.9;22,381.9,537.2;23,369.1,536.0;24,356.5,534.0;25,344.4,531.8;26,298.8,520.8;27,287.8,516.3;28,275.7,510.9;29,263.3,505.8;30,251.7,500.4;31,242.1,494.5;32,231.6,487.8;33,221.2,481.1;34,211.1,473.6;35,199.5,464.9;36,190.8,456.7;37,181.3,447.5;38,172.3,439.9|F:1,666.2,453.2;2,657.1,462.4;3,647.4,471.8;4,637.9,479.3;5,628.0,487.2;6,617.6,494.3;7,607.3,501.5;8,596.4,507.3;9,585.8,513.2;10,575.9,518.8;11,564.7,524.0;12,553.4,528.9;13,541.7,534.3;14,530.0,538.7;15,486.4,551.0;16,474.0,553.3;17,461.5,555.4;18,449.4,556.8;19,437.0,557.8;20,423.8,558.2;21,411.7,558.6;22,399.4,558.5;23,386.4,557.7;24,373.8,556.3;25,361.6,554.6;26,350.2,552.9;27,338.5,550.6;28,294.9,538.5;30,283.1,534.1;32,271.6,529.3;34,260.3,524.2;35,249.1,518.6;36,238.1,512.7;37,227.4,506.4;38,216.8,499.8;39,206.6,492.7;40,196.6,485.2;41,185.9,476.8;42,176.3,468.7;43,167.2,460.3;44,159.1,452.4|G:1,673.6,471.6;2,664.4,480.8;3,654.6,490.0;4,645.1,497.4;5,635.1,505.4;6,624.7,512.3;7,614.2,519.4;8,603.3,525.2;9,592.7,530.9;10,582.7,536.4;11,571.5,541.5;12,560.2,546.3;13,548.4,551.5;14,536.8,555.9;15,491.6,569.4;16,479.2,571.7;17,466.8,574.2;18,454.8,575.7;19,442.3,576.8;20,429.2,577.5;21,417.1,578.1;22,404.7,578.1;23,391.8,577.6;24,379.2,576.3;25,366.8,574.9;26,355.4,573.3;27,343.8,571.3;28,330.7,568.8;29,288.6,555.9;30,277.8,552.0;31,265.1,546.9;32,254.6,542.4;33,243.5,537.1;34,232.4,531.3;35,221.2,525.1;36,210.2,518.4;37,200.1,512.0;38,189.4,504.4;39,179.2,496.8;40,169.6,489.1;41,159.8,480.9;42,149.8,471.6|H:1,670.2,499.7;2,660.7,508.5;3,650.6,517.4;4,640.8,524.6;5,630.7,532.1;6,620.1,538.9;7,609.3,545.6;8,598.3,551.1;9,587.7,556.5;10,577.4,561.8;11,563.2,566.8;12,550.4,571.6;13,540.3,575.4;14,498.8,587.2;15,487.6,589.6;16,475.3,591.8;17,462.7,594.0;18,450.7,595.3;19,438.2,596.2;20,386.8,595.1;21,374.6,593.4;22,361.8,592.7;23,350.2,591.1;24,336.6,588.9;25,325.7,586.3;26,285.1,574.8;27,272.2,570.1;28,261.8,566.0;29,249.7,560.7;30,239.1,555.7;31,226.6,549.4;32,217.0,544.0;33,206.3,537.7;34,194.5,530.2;35,185.4,524.0;36,174.8,516.2;37,164.9,508.5;38,155.3,500.5|I:1,667.9,524.1;2,658.2,532.6;3,647.7,541.2;4,637.8,548.1;5,627.4,555.3;6,616.5,561.6;7,605.6,568.1;8,594.3,573.1;9,583.5,578.3;10,573.1,583.1;11,558.7,587.8;12,545.8,592.1;13,504.9,604.5;14,493.1,607.6;15,481.0,610.2;16,468.3,611.9;17,456.6,614.3;18,443.8,614.7;19,430.8,614.9;20,394.7,614.8;21,381.1,613.8;22,367.8,612.9;23,356.2,610.7;24,343.9,608.6;25,331.4,606.5;26,319.2,603.9;27,278.4,592.8;28,266.0,588.1;29,255.2,583.6;30,244.2,579.3;31,232.5,573.9;32,221.3,568.3;33,209.8,561.7;34,198.7,555.7;35,188.6,549.7;36,178.8,542.1;37,169.0,535.4;38,157.7,527.1|J:1,674.6,546.9;2,664.7,555.0;3,654.0,563.3;4,643.6,569.8;5,633.1,576.6;6,622.1,582.6;7,611.0,588.7;8,599.5,593.3;9,588.5,598.0;10,577.9,602.6;11,563.4,606.7;12,550.3,610.6;13,509.6,622.4;14,497.6,625.4;15,485.5,627.9;16,472.9,629.8;17,461.2,632.1;18,448.3,632.5;19,435.4,632.8;20,388.9,633.6;21,376.6,632.6;22,364.0,631.5;23,352.3,629.7;24,339.0,627.9;25,326.5,625.5;26,314.4,622.5;27,271.2,610.6;28,261.1,606.9;29,249.1,602.3;30,237.6,597.1;31,227.4,591.4;32,215.5,586.6;33,204.6,580.3;34,193.1,574.8;35,182.8,567.8;36,172.6,561.9;37,160.4,553.9;38,152.4,546.9|K:1,666.2,608.2;2,655.8,616.0;3,644.8,623.8;4,634.4,629.8;5,623.4,636.3;6,612.2,641.7;7,600.8,647.4;8,589.1,651.6;9,578.0,655.8;10,567.2,659.8;11,525.1,671.2;12,511.7,674.4;13,500.6,676.5;14,487.4,679.4;15,475.4,680.7;16,348.8,680.4;17,337.9,678.3;18,324.6,676.7;19,312.0,674.1;20,300.1,671.1;21,259.4,659.7;22,247.4,655.5;23,236.8,650.8;24,225.1,646.2;25,213.7,641.4;26,202.3,635.8;27,190.4,630.0;28,180.1,624.6;29,168.0,617.8;30,158.1,611.8|L:1,672.2,628.9;2,661.6,636.4;3,650.4,643.9;4,639.7,649.7;5,628.6,655.8;6,617.2,660.9;7,605.7,666.3;8,593.9,670.0;9,582.6,674.1;10,571.8,677.8;11,530.4,689.8;12,516.9,692.9;13,505.8,695.1;14,492.7,697.8;15,480.7,699.1;16,344.2,699.6;17,332.2,696.7;18,319.9,695.1;19,307.1,692.2;20,294.4,689.2;21,256.8,678.3;22,244.1,674.4;23,232.3,669.8;24,220.2,665.0;25,209.3,660.3;26,197.5,654.7;27,186.8,649.2;28,175.2,643.8;29,164.8,637.5;30,153.5,631.4|M:1,663.6,650.6;2,653.2,658.2;3,642.1,665.9;4,631.5,671.7;5,620.6,678.1;6,609.2,683.4;7,597.6,688.8;8,586.0,692.7;9,574.7,696.8;10,534.6,708.0;11,521.0,711.1;12,510.0,713.2;13,496.9,716.1;14,484.9,717.4;15,338.6,717.6;16,326.4,715.6;17,314.2,713.2;18,301.3,710.6;19,289.9,707.4;20,250.2,696.7;21,238.3,692.6;22,226.4,688.3;23,214.8,683.5;24,203.1,678.6;25,191.6,673.5;26,180.2,668.1;27,169.1,662.4;28,157.9,656.4|N:1,671.3,671.1;2,660.5,678.2;3,648.9,685.2;4,638.0,690.5;5,626.7,696.3;6,615.1,701.1;7,603.5,705.9;8,591.5,709.3;9,580.1,712.7;10,540.2,725.8;11,526.6,728.9;12,515.6,731.2;13,502.6,734.0;14,490.6,735.3;15,333.1,735.6;16,321.3,732.9;17,308.6,731.3;18,296.6,728.5;19,284.4,725.4;20,245.6,714.3;21,233.7,710.3;22,220.7,705.6;23,210.2,701.5;24,198.7,696.7;25,187.3,691.5;26,175.9,686.2;27,164.7,680.5;28,153.7,674.7|O:1,665.1,697.4;2,654.0,704.1;3,642.3,710.7;4,631.2,715.8;5,619.8,721.2;6,608.0,725.5;7,596.1,729.9;8,584.1,732.9;9,544.0,743.9;10,531.6,747.1;11,520.6,749.6;12,507.6,752.7;13,495.6,754.2;14,327.3,754.5;15,315.4,752.2;16,302.7,750.9;17,290.6,748.3;18,278.4,745.5;19,238.2,733.7;20,226.1,729.6;21,214.5,724.2;22,203.6,719.5;23,192.4,715.0;24,181.2,709.8;25,168.2,704.1;26,157.4,698.9|P:1,671.4,716.0;2,660.3,722.5;3,648.6,729.0;4,637.4,733.8;5,625.8,738.9;6,614.0,743.1;7,602.0,747.3;8,590.0,750.2;9,550.7,762.3;10,538.3,765.5;11,527.3,767.8;12,514.3,771.0;13,502.3,772.6;14,461.5,777.6;15,449.0,777.6;16,436.6,779.2;17,424.2,779.7;18,411.7,779.8;19,399.2,779.7;20,386.7,779.2;21,374.2,778.6;22,361.8,777.6;23,323.8,772.3;24,310.5,770.9;25,298.2,768.5;26,286.3,765.3;27,274.0,762.7;28,234.8,751.5;29,222.9,747.4;30,211.2,743.2;31,198.9,738.5;32,187.9,733.9;33,176.4,729.0;34,165.0,723.7;35,152.6,717.7|Q:1,665.2,739.9;2,653.9,746.3;3,641.9,752.4;4,630.7,757.0;5,619.1,761.9;6,607.1,765.8;7,595.0,769.6;8,555.6,780.6;9,544.0,783.6;10,531.6,786.9;11,520.6,789.3;12,507.1,790.6;13,468.4,796.3;14,456.4,796.1;15,444.0,796.1;16,431.5,797.8;17,419.0,798.1;18,406.5,798.3;19,394.0,798.1;20,381.6,797.8;21,369.0,797.0;22,356.7,796.0;23,317.6,790.8;24,304.4,789.2;25,291.9,787.0;26,280.2,783.7;27,267.9,781.1;28,229.0,769.0;29,218.5,765.6;30,206.6,761.3;31,194.8,756.9;32,183.2,752.1;33,171.6,747.1;34,159.4,743.3|R:1,671.4,759.2;2,659.9,765.2;3,648.0,771.4;4,636.7,775.8;5,624.9,780.6;6,612.9,784.4;7,600.9,788.1;8,549.7,797.0;9,538.0,799.9;10,525.7,803.3;11,514.6,805.7;12,501.2,807.0;13,462.6,812.8;14,450.4,812.5;15,438.0,812.5;16,425.6,814.2;17,413.1,814.5;18,400.6,814.7;19,388.1,814.5;20,375.7,814.2;21,363.2,813.4;22,350.7,812.5;23,311.7,807.3;24,298.4,805.6;25,286.0,803.4;26,274.2,800.2;27,261.9,797.5;28,223.0,785.5;29,212.5,782.1;30,200.6,777.7;31,188.8,773.3;32,177.2,768.5;33,165.6,763.6;34,153.4,759.7|S:1,663.9,782.7;2,652.2,787.5;3,640.6,792.1;4,628.9,796.6;5,617.1,800.8;6,605.8,806.5;7,565.8,817.2;8,555.0,819.9;9,543.5,822.9;10,529.8,825.4;11,517.3,827.8;12,480.0,833.1;13,467.7,833.8;14,455.7,833.7;15,443.1,833.7;16,430.8,835.2;17,418.3,835.7;18,405.8,835.8;19,393.3,835.7;20,380.8,835.2;21,368.4,834.5;22,356.0,833.7;23,344.1,832.9;24,308.4,827.7;25,296.2,825.3;26,283.3,823.0;27,271.3,819.6;28,258.2,817.6;29,219.1,805.8;30,206.7,801.6;31,196.3,798.0;32,182.7,792.9;33,171.4,788.2;34,159.3,783.1|T:1,670.5,802.4;2,658.7,807.8;3,646.3,813.0;4,634.7,816.8;5,622.8,820.9;6,610.6,823.9;7,570.0,835.6;8,559.4,838.4;9,547.1,841.1;10,536.2,843.5;11,524.1,846.1;12,487.2,851.4;13,474.4,852.8;14,462.9,854.0;15,451.3,854.5;16,438.3,855.3;17,426.5,855.7;18,413.1,855.5;19,400.8,856.0;20,388.6,855.2;21,377.4,854.9;22,362.4,853.3;23,350.9,853.2;24,339.5,851.6;25,303.0,846.1;26,289.5,843.8;27,278.0,841.9;28,266.9,838.3;29,253.7,835.8;30,214.0,824.3;31,201.9,820.7;32,191.0,816.2;33,176.5,811.2;34,166.0,807.4;35,156.4,802.9|U:1,670.4,856.1;2,658.6,861.4;3,646.1,866.5;4,634.5,870.0;5,622.5,873.9;6,584.0,885.2;7,572.5,888.0;8,560.4,890.6;9,548.3,893.2;10,537.0,895.7;11,524.6,897.8;12,512.1,899.7;13,499.6,901.4;14,487.1,902.9;15,474.5,904.1;16,461.9,905.0;17,449.3,905.7;18,375.9,904.8;19,364.6,905.0;20,352.0,904.2;21,339.3,903.2;22,327.0,900.6;23,314.4,899.1;24,302.6,896.7;25,290.1,894.9;26,277.7,892.8;27,265.0,890.6;28,252.6,888.1;29,240.2,884.8;30,200.4,873.5;31,189.7,870.2;32,177.9,866.2;33,166.2,861.8;34,154.7,857.4|V:1,675.3,875.0;2,663.5,880.3;3,651.0,885.5;4,639.4,889.0;5,627.4,892.9;6,589.0,904.2;7,577.5,907.0;8,565.5,909.6;9,553.2,912.1;10,542.0,914.7;11,529.5,916.8;12,517.0,918.7;13,504.5,920.4;14,492.0,921.8;15,479.4,923.0;16,466.8,924.0;17,454.3,924.8;18,441.4,924.6;19,382.2,924.7;20,369.6,924.0;21,357.1,923.0;22,344.6,921.8;23,332.1,920.3;24,319.5,918.7;25,307.0,916.7;26,294.6,914.6;27,282.3,912.3;28,269.9,909.7;29,257.6,906.9;30,245.3,904.0;31,235.3,902.5;32,194.6,889.1;33,182.9,885.1;34,171.2,880.8;35,159.6,876.4;36,148.7,874.8|W:1,669.8,896.6;2,658.0,901.7;3,645.4,906.7;4,633.8,910.1;5,594.2,921.3;6,581.9,924.4;7,569.7,927.2;8,557.3,929.8;9,544.8,932.2;10,533.6,934.6;11,521.1,936.5;12,508.6,938.3;13,496.1,939.9;14,483.5,941.2;15,470.9,942.3;16,458.3,943.3;17,445.9,943.3;18,378.0,943.7;19,365.5,943.1;20,353.0,942.2;21,340.4,941.1;22,327.8,939.8;23,315.3,938.2;24,302.8,936.4;25,290.3,934.5;26,278.0,932.3;27,265.5,929.9;28,253.1,927.3;29,242.6,924.9;30,230.0,921.8;31,189.7,910.4;32,177.5,906.5;33,166.6,902.8;34,153.8,898.3|X:1,676.4,915.1;2,664.5,920.2;3,651.9,925.1;4,640.3,928.5;5,600.6,939.7;6,588.4,942.8;7,576.2,945.6;8,563.8,948.2;9,551.5,950.6;10,540.0,953.0;11,527.6,955.0;12,515.1,956.7;13,502.6,958.2;14,490.0,959.6;15,477.5,960.8;16,464.9,961.6;17,452.3,961.6;18,437.9,962.3;19,385.6,962.6;20,373.0,962.0;21,360.4,961.2;22,347.8,960.0;23,335.2,958.9;24,322.7,957.5;25,310.2,955.6;26,297.8,953.9;27,285.3,951.7;28,272.9,949.4;29,262.2,947.2;30,249.6,944.4;31,235.8,942.6;32,223.7,939.6;33,186.3,928.4;34,173.4,923.8;35,161.8,919.9;36,149.9,915.6|Y:1,669.8,936.6;2,657.9,941.6;3,645.3,946.6;4,605.8,957.2;5,594.0,961.2;6,581.8,964.3;7,569.6,967.1;8,557.2,969.6;9,544.8,972.0;10,532.6,972.8;11,520.4,973.5;12,506.2,973.3;13,495.3,977.9;14,481.8,979.3;15,470.1,978.5;16,456.9,980.7;17,445.6,981.8;18,381.4,981.0;19,368.4,978.5;20,355.8,977.9;21,343.2,977.0;22,330.6,976.0;23,318.2,974.8;24,305.6,973.2;25,293.1,971.5;26,280.6,969.6;27,268.2,967.6;28,255.8,965.2;29,245.1,963.0;30,232.5,960.2;31,218.7,958.4;33,179.7,949.9;34,166.7,945.3;35,155.2,941.3|Z:1,585.3,981.1;2,572.8,984.3;3,560.7,986.5;4,547.9,989.0;5,535.9,990.9;6,524.3,993.0;7,510.1,994.8;8,497.7,995.8;9,486.5,997.1;10,473.3,997.5;11,460.9,999.3;12,448.1,1000.0;13,435.5,1000.5;14,389.2,1000.3;15,377.3,999.8;16,364.0,999.4;17,351.5,998.8;18,338.8,998.6;19,326.5,996.1;20,312.5,994.2;21,301.2,993.2;22,288.7,991.6;23,275.3,990.0;24,264.9,986.3;25,252.1,984.2;26,239.6,982.2|AA:1,585.4,1000.2;2,572.9,1003.4;3,560.8,1005.6;4,548.1,1007.9;5,536.1,1009.9;6,524.4,1012.0;7,510.1,1013.9;8,497.8,1014.9;9,486.6,1016.2;10,473.4,1016.6;11,461.0,1018.3;12,448.2,1019.0;13,435.6,1019.6;14,389.3,1019.4;15,377.3,1018.8;16,364.1,1018.5;17,351.6,1017.9;18,338.9,1017.5;19,326.6,1015.1;20,312.6,1013.1;21,301.3,1012.3;22,288.8,1010.6;23,275.4,1008.9;24,265.1,1005.3;25,252.2,1003.3;26,239.7,1001.1|AB:1,586.2,1019.7;2,573.7,1022.8;3,561.6,1025.2;4,548.9,1027.5;5,536.9,1029.5;6,525.3,1031.5;7,511.0,1033.4;8,498.5,1034.3;9,487.5,1035.6;10,474.2,1036.1;11,461.9,1037.8;12,449.0,1038.5;13,436.4,1039.0;14,390.1,1038.9;15,378.1,1038.4;16,364.9,1038.0;17,352.4,1037.3;18,339.7,1037.1;19,327.5,1034.7;20,313.4,1032.7;21,302.1,1031.7;22,289.7,1030.2;23,276.2,1028.5;24,265.9,1024.9;25,252.9,1022.7;26,240.6,1020.7';
 var CX = 412, CY = 212;          // centre of the seating arcs (stage centre)
 
-var S = { init:null, show:null, booked:{}, held:{}, selected:[], zoom:1, poll:null, busy:false };
+var S = { init:null, show:null, booked:{}, held:{}, selected:[], pay:null, zoom:1, poll:null, busy:false };
 var $ = function(id){ return document.getElementById(id); };
 var SVGNS = 'http://www.w3.org/2000/svg';
 var ROWORDER = [];
@@ -365,10 +434,10 @@ function api(action, params){
       var r = google.script.run.withSuccessHandler(res).withFailureHandler(rej);
       if (action === 'init') r.getInitData();
       else if (action === 'booked') r.getBookedSeats(params.showId);
-      else if (action === 'order') r.createOrder(JSON.parse(params.data));
-      else if (action === 'confirm') r.confirmPayment(JSON.parse(params.data));
-      else if (action === 'cancel') r.cancelOrder(JSON.parse(params.data));
-      else if (action === 'find') r.findBooking(params.bookingId, params.mobile);
+      else if (action === 'hold') r.createBooking(JSON.parse(params.data));
+      else if (action === 'utr') r.submitUtr(JSON.parse(params.data));
+      else if (action === 'cancel') r.cancelBooking(JSON.parse(params.data));
+      else if (action === 'find') r.getBookingStatus(params.bookingId, params.mobile);
     });
   }
   if (!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec$/.test(API_URL.trim())) {
@@ -400,6 +469,7 @@ function money(n){ return ((S.init && S.init.app.CURRENCY) || '₹') + Number(n)
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function toast(m){ var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 3800); }
 function el(tag, attrs, parent){ var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function isBlocked(id){ return !!(S.init && S.init.blocked && S.init.blocked.indexOf(id) >= 0); }
 function catOf(id){ return S.init ? S.init.rows[id.split('-')[0]] : null; }
 function cat(id){ return S.init.categories[catOf(id)]; }
 function setStatus(msg, isErr){ var s = $('status'); s.textContent = msg; s.className = 'status' + (isErr ? ' bad' : ''); }
@@ -468,20 +538,22 @@ function drawMap(){
 function paint(){
   Object.keys(SEATS).forEach(function(id){
     var c = SEATS[id].el.classList;
+    c.toggle('nb', isBlocked(id));
     c.toggle('bk', !!S.booked[id]);
     c.toggle('hd', !S.booked[id] && !!S.held[id] && S.selected.indexOf(id) < 0);
     c.toggle('sel', S.selected.indexOf(id) >= 0);
   });
   updateSelBar(); renderLegend();
-  if (S.init && S.show) { var nb = Object.keys(S.booked).length, nh = Object.keys(S.held).length; setStatus('● लाइव्ह · ' + nb + ' बुक' + (nh ? ' · ' + nh + ' पेमेंट प्रक्रियेत' : '') + ' · ' + (Object.keys(SEATS).length - nb - nh) + ' उपलब्ध'); }
+  if (S.init && S.show) { var nb = Object.keys(S.booked).length, nh = Object.keys(S.held).length; setStatus('● लाइव्ह · ' + nb + ' बुक' + (nh ? ' · ' + nh + ' प्रलंबित' : '') + ' · ' + (Object.keys(SEATS).length - nb - nh - ((S.init && S.init.blocked) || []).length) + ' उपलब्ध'); }
 }
 
 $('map').addEventListener('click', function(e){
   var g = e.target.closest && e.target.closest('.seat'); if (!g) return;
   var id = g.getAttribute('data-id');
   if (!S.init || !S.show) { toast(S.init ? 'सध्या बुकिंगसाठी प्रयोग उपलब्ध नाही.' : 'बुकिंग सर्व्हरशी जोडणी झालेली नाही.'); return; }
+  if (isBlocked(id)) { toast('आसन ' + id + ' बुकिंगसाठी उपलब्ध नाही.'); return; }
   if (S.booked[id]) { toast('आसन ' + id + ' आधीच बुक झाले आहे.'); return; }
-  if (S.held[id] && S.selected.indexOf(id) < 0) { toast('आसन ' + id + ' साठी दुसरा प्रेक्षक सध्या पेमेंट करत आहे. काही मिनिटांनी पुन्हा पहा.'); return; }
+  if (S.held[id] && S.selected.indexOf(id) < 0) { toast('आसन ' + id + ' दुसऱ्या प्रेक्षकाच्या पेमेंट / पडताळणीसाठी राखीव आहे.'); return; }
   var i = S.selected.indexOf(id);
   if (i >= 0) { S.selected.splice(i, 1); paint(); return; }
   if (S.selected.length >= S.init.app.MAX_SEATS_PER_BOOKING) { toast('एका बुकिंगमध्ये जास्तीत जास्त ' + S.init.app.MAX_SEATS_PER_BOOKING + ' आसने.'); return; }
@@ -507,14 +579,14 @@ function renderLegend(){
   var h = '';
   if (S.init) {
     var avail = {};
-    Object.keys(SEATS).forEach(function(id){ if (!S.booked[id] && !S.held[id]) { var k = catOf(id); avail[k] = (avail[k] || 0) + 1; } });
+    Object.keys(SEATS).forEach(function(id){ if (!S.booked[id] && !S.held[id] && !isBlocked(id)) { var k = catOf(id); avail[k] = (avail[k] || 0) + 1; } });
     Object.keys(S.init.categories).forEach(function(k){
       var c = S.init.categories[k];
       h += '<div class="chip"><span class="sw" style="--c:' + c.color + '"></span><div><b>' + esc(c.name) + ' ' + money(c.price) + '</b>' +
            '<div class="av">रांग ' + esc(c.rows) + ' · ' + (avail[k] || 0) + ' उपलब्ध</div></div></div>';
     });
   }
-  h += '<div class="chip"><span class="sw sel"></span>निवडलेले</div><div class="chip"><span class="sw hd"></span>पेमेंट प्रक्रियेत</div><div class="chip"><span class="sw bk"></span>बुक झालेले</div>';
+  h += '<div class="chip"><span class="sw sel"></span>निवडलेले</div><div class="chip"><span class="sw hd"></span>पेमेंट / पडताळणी प्रलंबित</div><div class="chip"><span class="sw bk"></span>बुक झालेले</div><div class="chip"><span class="sw nb"></span>उपलब्ध नाही</div>';
   $('legend').innerHTML = h;
 }
 
@@ -538,8 +610,7 @@ function clearSel(){ S.selected = []; paint(); }
 /* ---------------- booking popup ---------------- */
 function openBook(){
   if (!S.selected.length) return;
-  $('bookForm').style.display = ''; $('bookDone').style.display = 'none'; showErr('');
-  $('bookDone').querySelector('.ok').textContent = '✔ पेमेंट यशस्वी! आपले ई-तिकीट तयार आहे.';
+  showPanel('bookForm'); showErr('');
   $('bookShow').textContent = S.show.title + ' · ' + S.show.date + (S.show.time ? ' · ' + S.show.time : '');
   try { var saved = JSON.parse(sessionStorage.getItem('kaf_user') || '{}');
         if (saved.name && !$('name').value) { $('name').value = saved.name; $('mobile').value = saved.mobile || ''; $('email').value = saved.email || ''; } } catch (e) {}
@@ -590,7 +661,7 @@ function renderAmount(){
   $('amt').innerHTML = '<div><span>मूळ रक्कम (' + tk(S.selected.length) + ')</span><span>' + money(b.base) + '</span></div>' +
     (b.disc ? '<div class="disc"><span>सवलत ' + S.init.concessionPercent + '% (' + tk(b.nConc) + ')</span><span>− ' + money(b.disc) + '</span></div>' : '') +
     '<div class="pay"><span>देय रक्कम</span><span>' + money(b.pay) + '</span></div>';
-  if (!$('confirmBtn').disabled) $('confirmBtn').textContent = money(b.pay) + ' भरा व ई-तिकीट मिळवा';
+  if (!$('confirmBtn').disabled) $('confirmBtn').textContent = 'पुढे: ' + money(b.pay) + ' UPI ने भरा';
 }
 
 function renderSeatList(){
@@ -629,13 +700,11 @@ function confirmBooking(ev){
     if (req.ageConfirm !== 'yes') return showErr('विद्यार्थी सवलत फक्त १८ वर्षांवरील विद्यार्थ्यांसाठी आहे. कृपया चौकटीत खूण करा.');
   }
   if (kind) req.concessionSeats = +$('concSeats').value || 1;
-  if (!S.init.paymentsReady) return showErr('ऑनलाइन पेमेंट अजून सुरू झालेले नाही. कृपया नंतर प्रयत्न करा.');
   try { sessionStorage.setItem('kaf_user', JSON.stringify({ name:name, mobile:mobile, email:email })); } catch (e) {}
   var btn = $('confirmBtn');
-  btn.disabled = true; btn.textContent = 'पेमेंट सुरू होत आहे…';
-  Promise.all([api('order', { data: JSON.stringify(req) }), loadRazorpay()])
-    .then(function(res){
-      var o = res[0];
+  btn.disabled = true; btn.textContent = 'आसने राखीव करत आहे…';
+  api('hold', { data: JSON.stringify(req) })
+    .then(function(o){
       if (!o.ok) {
         if (o.conflict) {
           o.conflict.forEach(function(id){ S.held[id] = true; });
@@ -643,142 +712,263 @@ function confirmBooking(ev){
           paint(); if (S.selected.length) renderSeatList(); else closeModal('bookModal');
           toast(o.message);
         } else showErr(o.message);
-        resetPayBtn(); return;
+        return;
       }
-      openCheckout(o);
+      o.mobile = mobile;
+      rememberBooking(o.bookingId, mobile);
+      o.seats.forEach(function(id){ S.held[id] = true; });
+      S.selected = []; paint();
+      showPayStep(o);
     })
-    .catch(function(e){ showErr(e && e.message === 'RZP' ? 'पेमेंट पेज लोड झाले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.' : explain(e)); resetPayBtn(); });
+    .catch(function(e){ showErr(explain(e)); })
+    .then(function(){ btn.disabled = false; renderAmount(); });
 }
 
-function resetPayBtn(){ var b = $('confirmBtn'); b.disabled = false; renderAmount(); if (!S.selected.length) b.textContent = 'पेमेंट करा'; }
-
-/* Razorpay Checkout (https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/) */
-function loadRazorpay(){
-  if (window.Razorpay) return Promise.resolve();
-  return new Promise(function(res, rej){
-    var sc = document.createElement('script');
-    sc.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    sc.onload = function(){ res(); }; sc.onerror = function(){ rej(new Error('RZP')); };
-    document.head.appendChild(sc);
-  });
-}
-
-function openCheckout(o){
-  S.paying = { bookingId:o.bookingId, orderId:o.orderId, seats:sortIds(S.selected), done:false };
-  $('confirmBtn').textContent = 'पेमेंट चालू आहे…';
-  var rzp = new Razorpay({
-    key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency,
-    name: S.init.app.ORGANISER, description: o.description,
-    prefill: { name: o.name, contact: o.mobile, email: o.email || '' },
-    notes: { bookingId: o.bookingId },
-    theme: { color: '#7a1f2b' },
-    timeout: o.timeout,
-    retry: { enabled: true },
-    handler: function(resp){
-      S.paying.done = true;
-      $('confirmBtn').textContent = 'पेमेंट तपासत आहे…';
-      confirmWithRetry({ bookingId:o.bookingId, orderId:resp.razorpay_order_id, paymentId:resp.razorpay_payment_id, signature:resp.razorpay_signature }, 3);
-    },
-    modal: {
-      confirm_close: true,
-      ondismiss: function(){
-        if (S.paying && S.paying.done) return;
-        var p = S.paying; S.paying = null;
-        api('cancel', { data: JSON.stringify({ bookingId:p.bookingId, orderId:p.orderId }) })
-          .then(function(r){ if (r && r.ok && r.bookingId) showTicket(r); else { toast('पेमेंट रद्द केले. आसने अजून निवडलेली आहेत.'); loadBooked(); } })
-          .catch(function(){ loadBooked(); });
-        resetPayBtn();
-      }
-    }
-  });
-  rzp.on('payment.failed', function(resp){
-    var d = resp && resp.error ? (resp.error.description || '') : '';
-    toast('पेमेंट अयशस्वी झाले' + (d ? ': ' + d : '') + '. कृपया पुन्हा प्रयत्न करा.');
-  });
-  rzp.open();
-}
-
-function confirmWithRetry(data, tries){
-  api('confirm', { data: JSON.stringify(data) }).then(function(r){
-    S.paying = null;
-    if (!r.ok) { showErr(r.message); resetPayBtn(); loadBooked(); return; }
-    showTicket(r);
-  }).catch(function(e){
-    if (tries > 1) return setTimeout(function(){ confirmWithRetry(data, tries - 1); }, 2500);
-    S.paying = null; resetPayBtn();
-    showErr('पेमेंट झाले आहे, पण तिकीट दाखवता आले नाही. ५ मिनिटांनी "माझे तिकीट शोधा" मध्ये बुकिंग आयडी ' + data.bookingId + ' व मोबाईल क्रमांक टाकून ई-तिकीट मिळवा.');
-  });
-}
-
-function showTicket(r){
-  r.seats.forEach(function(s){ S.booked[s.id] = true; delete S.held[s.id]; if (SEATS[s.id]) SEATS[s.id].el.classList.add('flash'); });
-  S.selected = []; paint(); resetPayBtn();
-  $('ticketPrint').innerHTML = ticketHtml(r);
-  $('shareBox').innerHTML = shareHtml(r);
-  $('bookForm').style.display = 'none'; $('bookDone').style.display = '';
+/* ---------------- UPI payment step ---------------- */
+function showPanel(id){
+  ['bookForm','payStep','bookDone'].forEach(function(x){ $(x).style.display = x === id ? '' : 'none'; });
   $('bookModal').classList.add('on');
+  $('bookModal').querySelector('.sheet').scrollTop = 0;
+}
+function isMobile(){ return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent); }
+
+function showPayStep(o){
+  S.pay = { bookingId:o.bookingId, mobile:o.mobile, amount:o.amount || o.total, upiId:o.upiId, expiresAt:o.expiresAt };
+  $('payInfo').textContent = 'बुकिंग आयडी ' + o.bookingId + ' · आसने ' + (o.seats.map ? o.seats.map(function(s){ return s.id || s; }).join(', ') : '');
+  $('payAmt').innerHTML = money(S.pay.amount) + '<small>देय रक्कम (अचूक हीच रक्कम भरा)</small>';
+  $('payQr').innerHTML = qrSvg(o.upiLink);
+  $('payUpi').textContent = o.upiId;
+  $('payPayee').textContent = o.payeeName;
+  $('payBtn').href = o.upiLink;
+  $('payBtn').style.display = isMobile() ? 'block' : 'none';
+  $('utr').value = ''; showPErr('');
+  showPanel('payStep');
+  clearInterval(S.payTimer);
+  var tick = function(){
+    var left = Math.max(0, Math.round((S.pay.expiresAt - Date.now()) / 1000));
+    $('payTimer').textContent = left ? '⏱ UTR टाकण्यासाठी उरलेला वेळ: ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2)
+                                     : '⏱ वेळ संपली – पैसे भरले असल्यास लगेच UTR टाका (आसन उपलब्ध असल्यास स्वीकारले जाईल)';
+  };
+  tick(); S.payTimer = setInterval(tick, 1000);
+}
+function showPErr(m){ var e = $('perr'); e.textContent = m; e.style.display = m ? 'block' : 'none'; }
+
+function sendUtr(){
+  var utr = $('utr').value.toUpperCase().replace(/[\s-]/g, '');
+  if (!/^[A-Z0-9]{10,35}$/.test(utr) || !/\d{6,}/.test(utr)) return showPErr('कृपया UPI ॲपमधील योग्य UTR / ट्रान्झॅक्शन आयडी टाका (सहसा १२ अंकी).');
+  var b = $('utrBtn'); b.disabled = true; b.textContent = 'पाठवत आहे…'; showPErr('');
+  api('utr', { data: JSON.stringify({ bookingId:S.pay.bookingId, mobile:S.pay.mobile, utr:utr }) })
+    .then(function(r){
+      if (!r.ok) { showPErr(r.message); return; }
+      clearInterval(S.payTimer);
+      showStatus(r);
+      loadBooked();
+    })
+    .catch(function(e){ showPErr(explain(e)); })
+    .then(function(){ b.disabled = false; b.textContent = 'UTR सबमिट करा'; });
 }
 
-function shareHtml(t){
-  var link = t.ticketUrl || '';
-  var txt = '🎭 ' + t.show.title + '\n' + t.show.date + (t.show.time ? ' · ' + t.show.time : '') + '\n' + S.init.app.TITLE + ', ' + S.init.app.SUBTITLE +
-            '\nबुकिंग आयडी: ' + t.bookingId + '\nआसने: ' + t.seats.map(function(s){ return s.id; }).join(', ') + (link ? '\nई-तिकीट: ' + link : '');
+function cancelHold(){
+  if (!S.pay) return closeModal('bookModal');
+  if (!confirm('ही बुकिंग रद्द करायची? (पैसे भरले असल्यास रद्द करू नका – UTR टाका.)')) return;
+  var p = S.pay; S.pay = null; clearInterval(S.payTimer); forgetBooking(p.bookingId);
+  api('cancel', { data: JSON.stringify({ bookingId:p.bookingId, mobile:p.mobile }) }).then(loadBooked, loadBooked);
+  closeModal('bookModal'); toast('बुकिंग रद्द केली. आसने इतरांसाठी खुली झाली.');
+}
+
+/* ---------------- booking status + e-passes ---------------- */
+function showStatus(r){
+  clearInterval(S.statusPoll);
+  rememberBooking(r.bookingId, r.mobile);
+  if (r.state === 'HOLD') { showPayStep(r); return; }
+  var box = '', seats = r.seats.map(function(s){ return s.id; }).join(', ');
+  var meta = '<div class="kv" style="text-align:left;margin-top:8px"><span>बुकिंग आयडी</span><span><b>' + esc(r.bookingId) + '</b></span>' +
+    '<span>नाटक</span><span>' + esc(r.show.title) + '</span><span>दिनांक / वेळ</span><span>' + esc(r.show.date) + (r.show.time ? ' · ' + esc(r.show.time) : '') + '</span>' +
+    '<span>आसने</span><span>' + esc(seats) + '</span><span>रक्कम</span><span>' + money(r.total) + '</span>' +
+    (r.utr ? '<span>UTR</span><span style="font-family:Consolas,monospace">' + esc(r.utr) + '</span>' : '') + '</div>';
+  $('ticketPrint').innerHTML = ''; $('shareBox').innerHTML = ''; $('printBtn').style.display = 'none'; $('dlBtn').style.display = 'none';
+  if (r.state === 'PENDING') {
+    box = '<div class="stcard st-pend"><b>⏳ पेमेंट पडताळणी प्रलंबित</b>आपला UTR मिळाला आहे. आयोजक बँक नोंदीशी जुळवून पेमेंट पडताळतील. ' +
+          'पडताळणी झाल्यावर प्रत्येक आसनाचा QR ई-पास इथेच व "माझे तिकीट / ई-पास शोधा" मध्ये मिळेल.' + meta + '</div>' +
+          '<p class="note" style="text-align:center">बुकिंग आयडी <b>' + esc(r.bookingId) + '</b> लिहून ठेवा. खालील तात्पुरते तिकीट डाउनलोड / प्रिंट करून ठेवा.</p>';
+    S.prov = r;
+    $('ticketPrint').innerHTML = provisionalHtml(r);
+    $('printBtn').style.display = ''; $('dlBtn').style.display = '';
+    S.statusPoll = setInterval(function(){
+      if (!$('bookModal').classList.contains('on')) return clearInterval(S.statusPoll);
+      api('find', { bookingId:r.bookingId, mobile:r.mobile }).then(function(n){ if (n.ok && n.state !== 'PENDING') { showStatus(n); loadBooked(); } }, function(){});
+    }, 30000);
+  } else if (r.state === 'VERIFIED') {
+    box = '<div class="stcard st-ok"><b>✔ पेमेंट पडताळले – आपले ई-पास तयार</b>प्रत्येक आसनासाठी स्वतंत्र QR कोड आहे. प्रवेशद्वारावर तिकीट तपासनीसाला दाखवा.</div>';
+    $('ticketPrint').innerHTML = r.passes.map(function(p){ return passHtml(r, p); }).join('');
+    $('shareBox').innerHTML = shareHtml(r);
+    $('printBtn').style.display = '';
+  } else if (r.state === 'REJECTED') {
+    box = '<div class="stcard st-bad"><b>✖ पेमेंट पडताळले गेले नाही</b>दिलेला UTR / रक्कम बँक नोंदीशी जुळली नाही. पैसे भरले असल्यास UTR सह आयोजकांशी संपर्क साधा.' + meta + '</div>';
+  } else {
+    box = '<div class="stcard st-bad"><b>✖ बुकिंग रद्द / वेळ संपली</b>ही बुकिंग आता वैध नाही. कृपया नवीन बुकिंग करा.' + meta + '</div>';
+  }
+  $('statusBox').innerHTML = box;
+  showPanel('bookDone');
+  loadBooked();
+}
+
+/* ---------------- provisional ticket (after UTR, before verification) ---------------- */
+function provRows(r){
+  var cats = r.seats.map(function(s){ return s.category; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).join(', ');
+  var rows = [
+    ['दिनांक / वेळ', r.show.date + (r.show.time ? ' · ' + r.show.time : '')],
+    ['नाव', r.name], ['मोबाईल', r.mobile],
+    ['आसने (' + r.seats.length + ')', r.seats.map(function(s){ return s.id; }).join(', ')],
+    ['श्रेणी', cats]
+  ];
+  if (r.discountTotal) rows.push(['मूळ रक्कम', money(r.baseTotal)], ['सवलत', '− ' + money(r.discountTotal) + ' (' + r.concession + ')']);
+  rows.push(['भरलेली रक्कम', money(r.total)], ['UTR', r.utr || ''], ['UTR दिल्याची वेळ', r.submittedAt || r.bookedAt || '']);
+  return rows;
+}
+var PROV_NOTE = 'हे तात्पुरते तिकीट आहे – प्रवेशपत्र नाही. आयोजकांनी पेमेंट पडताळल्यानंतर प्रत्येक आसनासाठी QR ई-पास मिळेल; प्रवेशासाठी तो आवश्यक आहे. ई-पास "माझे तिकीट / ई-पास शोधा" मध्ये बुकिंग आयडी व मोबाईल क्रमांकाने मिळेल.';
+
+function provisionalHtml(r){
+  return '<div class="prov"><div class="wm">तात्पुरते</div><div class="ph"><span>' + esc(S.init.app.ORGANISER) + ' · तात्पुरते तिकीट (Provisional)</span>' +
+    '<b>' + esc(r.show.title) + '</b><span>' + esc(S.init.app.TITLE) + ', ' + esc(S.init.app.SUBTITLE) + '</span></div><div class="tb">' +
+    '<div style="text-align:center;margin-bottom:6px"><span class="badge">⏳ पेमेंट पडताळणी प्रलंबित</span></div>' +
+    '<div class="bid">' + esc(r.bookingId) + '</div><div class="kv">' +
+    provRows(r).map(function(x){ return '<span>' + esc(x[0]) + '</span><span><b>' + esc(x[1]) + '</b></span>'; }).join('') +
+    '</div></div><div class="tnote">' + esc(PROV_NOTE) + '</div></div>';
+}
+
+/* draws the provisional ticket on a canvas and downloads it as a PNG image */
+function downloadProvisional(){
+  var r = S.prov; if (!r) return;
+  var W = 900, pad = 48, rows = provRows(r);
+  var c = document.createElement('canvas'), x = c.getContext('2d');
+  var font = function(sz, w){ return (w || 600) + ' ' + sz + 'px "Mukta","Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif'; };
+  var wrap = function(text, maxW, sz, w){
+    x.font = font(sz, w); var words = String(text).split(' '), lines = [], line = '';
+    words.forEach(function(wd){ var t = line ? line + ' ' + wd : wd; if (x.measureText(t).width > maxW && line) { lines.push(line); line = wd; } else line = t; });
+    if (line) lines.push(line); return lines;
+  };
+  // measure height first
+  x.font = font(26); var valW = W - pad * 2 - 260;
+  var rowLines = rows.map(function(rw){ return wrap(rw[1], valW, 26, 700); });
+  var noteLines = wrap(PROV_NOTE, W - pad * 2, 22, 500);
+  var H = 230 + 70 + 110 + rowLines.reduce(function(a, l){ return a + l.length * 36 + 14; }, 0) + 40 + noteLines.length * 32 + 60;
+  c.width = W; c.height = H;
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
+  // header
+  x.fillStyle = '#ef6c00'; x.fillRect(0, 0, W, 200);
+  x.fillStyle = '#ffffff'; x.textAlign = 'center';
+  x.font = font(22, 600); x.fillText(S.init.app.ORGANISER + ' · तात्पुरते तिकीट (Provisional)', W / 2, 50);
+  x.font = font(44, 800); x.fillText(r.show.title, W / 2, 112);
+  x.font = font(22, 500); x.fillText(S.init.app.TITLE + ', ' + S.init.app.SUBTITLE, W / 2, 160);
+  // watermark
+  x.save(); x.translate(W / 2, H / 2 + 60); x.rotate(-0.42); x.fillStyle = 'rgba(239,108,0,0.08)'; x.font = font(120, 800); x.fillText('तात्पुरते', 0, 0); x.restore();
+  // badge
+  var y = 250; x.font = font(24, 800); var bt = '⏳ पेमेंट पडताळणी प्रलंबित', bw = x.measureText(bt).width + 40;
+  x.fillStyle = '#fff3e0'; x.strokeStyle = '#ffb74d'; x.lineWidth = 2; roundRect(x, W / 2 - bw / 2, y - 32, bw, 46, 23); x.fill(); x.stroke();
+  x.fillStyle = '#b45309'; x.fillText(bt, W / 2, y);
+  // booking id box
+  y += 40; x.setLineDash([10, 8]); x.strokeStyle = '#ef6c00'; roundRect(x, pad, y, W - pad * 2, 86, 16); x.stroke(); x.setLineDash([]);
+  x.fillStyle = '#b45309'; x.font = '800 54px Consolas,"Courier New",monospace'; x.fillText(r.bookingId, W / 2, y + 62);
+  x.font = font(18, 600); x.fillStyle = '#8a7b70'; x.fillText('बुकिंग आयडी', W / 2, y + 104);
+  // rows
+  y += 150; x.textAlign = 'left';
+  rows.forEach(function(rw, i){
+    x.fillStyle = '#6f655d'; x.font = font(24, 500); x.fillText(rw[0], pad, y);
+    x.fillStyle = '#201a17'; x.font = font(26, 700);
+    rowLines[i].forEach(function(l, k){ x.fillText(l, pad + 260, y + k * 36); });
+    y += rowLines[i].length * 36 + 14;
+    x.strokeStyle = '#eee4d6'; x.lineWidth = 1; x.beginPath(); x.moveTo(pad, y - 22); x.lineTo(W - pad, y - 22); x.stroke();
+  });
+  // note
+  y += 20; x.fillStyle = '#fff8e1'; x.fillRect(pad - 10, y - 34, W - pad * 2 + 20, noteLines.length * 32 + 30);
+  x.fillStyle = '#7a4500'; x.textAlign = 'center';
+  noteLines.forEach(function(l, k){ x.font = font(22, 500); x.fillText(l, W / 2, y + k * 32); });
+  // border
+  x.setLineDash([14, 10]); x.strokeStyle = '#ef6c00'; x.lineWidth = 4; roundRect(x, 3, 3, W - 6, H - 6, 22); x.stroke(); x.setLineDash([]);
+  var name = 'Provisional_Ticket_' + r.bookingId + '.png';
+  var done = function(url){ var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+  if (c.toBlob) c.toBlob(function(b){ var u = URL.createObjectURL(b); done(u); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }, 'image/png');
+  else done(c.toDataURL('image/png'));
+}
+function roundRect(x, X, Y, w, h, r){ x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+
+function passHtml(r, p){
+  return '<div class="pass"><div class="ph"><span>' + esc(S.init.app.ORGANISER) + ' · ई-पास</span><b>' + esc(r.show.title) + '</b>' +
+    '<span>' + esc(S.init.app.TITLE) + ', ' + esc(S.init.app.SUBTITLE) + '</span></div>' +
+    '<div class="pb">' + qrSvg(p.url || ('KAF-PASS:' + r.bookingId + ':' + p.seat)) +
+    '<div class="pd"><div class="seatbig">' + esc(p.seat) + '</div>' + esc(p.category) + ' · ' + money(p.price) +
+    (p.concession ? ' <span style="color:#b45309">(सवलत: ओळखपत्र आवश्यक)</span>' : '') +
+    '<br><b>' + esc(r.show.date) + (r.show.time ? ' · ' + esc(r.show.time) : '') + '</b><br>' + esc(r.name) +
+    '<div class="pc">पास कोड ' + esc(p.code) + ' · ' + esc(r.bookingId) + '</div>' +
+    (p.checkedIn ? '<div class="used">✔ प्रवेश झाला</div>' : '') + '</div></div></div>';
+}
+
+function shareHtml(r){
+  var link = r.statusUrl || '';
+  var txt = '🎭 ' + r.show.title + '\n' + r.show.date + (r.show.time ? ' · ' + r.show.time : '') + '\n' + S.init.app.TITLE + ', ' + S.init.app.SUBTITLE +
+            '\nबुकिंग आयडी: ' + r.bookingId + '\nआसने: ' + r.seats.map(function(s){ return s.id; }).join(', ') + (link ? '\nई-पास: ' + link : '');
   return '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">WhatsApp वर पाठवा</a>' +
-         (link ? '<button class="cp" type="button" onclick="copyLink(this,\'' + link.replace(/'/g, '') + '\')">तिकीट लिंक कॉपी</button>' : '');
+         (link ? '<button class="cp" type="button" onclick="copyText(\'' + link.replace(/'/g, '') + '\', this)">ई-पास लिंक कॉपी</button>' : '');
 }
-function copyLink(b, link){
-  var ok = function(){ b.textContent = '✔ कॉपी झाले'; };
-  if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok, function(){ prompt('लिंक कॉपी करा:', link); });
-  else prompt('लिंक कॉपी करा:', link);
+function copyText(text, b){
+  var ok = function(){ if (b) { var t = b.textContent; b.textContent = '✔ कॉपी झाले'; setTimeout(function(){ b.textContent = t; }, 1500); } };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function(){ prompt('कॉपी करा:', text); });
+  else prompt('कॉपी करा:', text);
 }
-
 function qrSvg(text){
   try { var q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
   catch (e) { return ''; }
 }
+function myList(){ try { return JSON.parse(localStorage.getItem('kaf_list') || '[]'); } catch (e) { return []; } }
+function saveList(l){ try { localStorage.setItem('kaf_list', JSON.stringify(l.slice(0, 5))); } catch (e) {} $('myBkBtn').style.display = l.length ? '' : 'none'; }
+function rememberBooking(id, mobile){
+  if (!id) return;
+  saveList([{ id:id, mobile:mobile }].concat(myList().filter(function(x){ return x.id !== id; })));
+}
+function forgetBooking(id){ saveList(myList().filter(function(x){ return x.id !== id; })); }
+function openMyBooking(){
+  var b = myList()[0];
+  if (!b) return openFind();
+  api('find', { bookingId:b.id, mobile:b.mobile }).then(function(r){ if (r.ok) { r.mobile = b.mobile; showStatus(r); } else { forgetBooking(b.id); toast(r.message); } }, function(e){ toast(explain(e)); });
+}
 
 /* payment safety policy (footer tab "पेमेंट सुरक्षा") */
 function openSafety(){
-  var c = CONTACT;
+  var c = CONTACT, u = (S.init && S.init.upi) || { id:'', name:'' };
   $('policyBody').innerHTML =
     '<h2>🔒 पेमेंट सुरक्षा धोरण</h2>' +
-    '<p class="safe">या वेबसाइटवरील सर्व ऑनलाइन पेमेंट Razorpay Payments Pvt. Ltd. या भारतीय रिझर्व्ह बँकेकडून (RBI) अधिकृत पेमेंट ॲग्रिगेटरमार्फत होतात. Razorpay ला PCI DSS Level 1 हे कार्ड-माहिती सुरक्षेचे सर्वोच्च प्रमाणपत्र आहे.</p>' +
+    '<p class="safe">या वेबसाइटवरील पेमेंट थेट UPI द्वारे आयोजकांच्या अधिकृत खात्यात होते. आपण आपल्या स्वतःच्या UPI ॲपमध्ये (PhonePe, Google Pay, Paytm, BHIM इ.) पैसे भरता; आपली बँक / कार्ड माहिती या वेबसाइटवर कधीच टाकावी लागत नाही.</p>' +
 
-    '<h3>१. आपली कार्ड / बँक माहिती आमच्याकडे येत नाही</h3>' +
-    '<ul><li>कार्ड क्रमांक, CVV, UPI PIN, OTP किंवा नेट बँकिंग पासवर्ड आपण थेट Razorpay च्या सुरक्षित पेमेंट विंडोमध्ये भरता.</li>' +
-    '<li>ही माहिती आयोजकांना किंवा या वेबसाइटला कधीही दिसत नाही आणि आमच्याकडे साठवली जात नाही.</li></ul>' +
+    '<h3>१. अधिकृत UPI खाते</h3>' +
+    '<ul><li>तिकिटाचे पैसे फक्त या UPI आयडीवरच भरा: <b>' + esc(u.id) + '</b></li>' +
+    '<li>पैसे भरताना ॲपमध्ये प्राप्तकर्त्याचे नाव <b>' + esc(u.name) + '</b> दिसते याची खात्री करा.</li>' +
+    '<li>इतर कोणत्याही UPI आयडी, QR कोड, बँक खाते किंवा व्यक्तीला पैसे पाठवू नका.</li></ul>' +
 
-    '<h3>२. सुरक्षित (एन्क्रिप्टेड) जोडणी</h3>' +
-    '<ul><li>वेबसाइट व पेमेंट विंडो दोन्ही <b>https://</b> सुरक्षित जोडणीवर चालतात. ब्राउझरच्या पत्त्याजवळ 🔒 कुलूप चिन्ह दिसते.</li></ul>' +
+    '<h3>२. आपली माहिती सुरक्षित</h3>' +
+    '<ul><li>UPI PIN फक्त आपल्या UPI ॲपमध्येच टाकला जातो. ही वेबसाइट UPI PIN, OTP, कार्ड क्रमांक किंवा बँक पासवर्ड कधीही मागत नाही.</li>' +
+    '<li>वेबसाइट <b>https://</b> सुरक्षित जोडणीवर चालते.</li>' +
+    '<li>आम्ही फक्त नाव, मोबाईल, ई-मेल (ऐच्छिक), सवलत माहिती व UTR घेतो. ही माहिती फक्त तिकीट, प्रवेश तपासणी व संपर्कासाठी वापरली जाते; जाहिरात किंवा विक्रीसाठी इतरांना दिली जात नाही.</li></ul>' +
 
-    '<h3>३. प्रत्येक पेमेंटची पडताळणी</h3>' +
-    '<ul><li>पेमेंट झाल्यावर Razorpay कडून आलेल्या डिजिटल स्वाक्षरीची आमच्या सर्व्हरवर तपासणी होते. ती बरोबर असेल तरच तिकीट दिले जाते.</li>' +
-    '<li>बनावट किंवा अपूर्ण पेमेंट आपोआप नाकारले जाते.</li>' +
-    '<li>रक्कम व सवलत सर्व्हरवरच ठरवली जाते, त्यामुळे वेबसाइटवरून किंमत बदलता येत नाही.</li></ul>' +
+    '<h3>३. UTR व पेमेंट पडताळणी</h3>' +
+    '<ul><li>पैसे भरल्यानंतर UPI ॲपमधील UTR / ट्रान्झॅक्शन आयडी वेबसाइटवर टाकावा लागतो.</li>' +
+    '<li>आयोजक प्रत्येक UTR व रक्कम बँक नोंदीशी जुळवून तपासतात. पडताळणी होईपर्यंत स्थिती "पडताळणी प्रलंबित" दिसते आणि आसन आपल्यासाठी राखीव राहते.</li>' +
+    '<li>एक UTR फक्त एकाच बुकिंगसाठी वापरता येतो. चुकीचा किंवा दुसऱ्याचा UTR टाकल्यास बुकिंग नाकारली जाईल.</li></ul>' +
 
-    '<h3>४. एकाच आसनाची दुहेरी विक्री नाही</h3>' +
-    '<ul><li>आपण पेमेंट करत असताना निवडलेली आसने ' + ((S.init && S.init.holdMinutes) || 12) + ' मिनिटे आपल्यासाठी राखीव राहतात (इतरांना नारंगी रंगात दिसतात).</li>' +
-    '<li>पेमेंट रद्द केल्यास आसने लगेच इतरांसाठी खुली होतात.</li></ul>' +
-
-    '<h3>५. QR ई-तिकीट सुरक्षा</h3>' +
-    '<ul><li>प्रत्येक ई-तिकिटाचा QR कोड डिजिटल सहीने संरक्षित आहे. बनावट किंवा बदललेला QR कोड प्रवेशद्वारावर "अवैध" दाखवतो.</li>' +
-    '<li>एका QR कोडवर फक्त एकदाच प्रवेश मिळतो. कृपया आपले तिकीट किंवा QR कोड सोशल मीडियावर टाकू नका.</li></ul>' +
-
-    '<h3>६. आपल्या माहितीचा वापर</h3>' +
-    '<ul><li>आम्ही फक्त नाव, मोबाईल क्रमांक, ई-मेल (ऐच्छिक) व सवलतीची माहिती घेतो.</li>' +
-    '<li>ही माहिती फक्त तिकीट, प्रवेश तपासणी व आवश्यक संपर्कासाठी वापरली जाते; जाहिरात किंवा विक्रीसाठी इतरांना दिली जात नाही.</li></ul>' +
+    '<h3>४. QR ई-पास सुरक्षा</h3>' +
+    '<ul><li>पडताळणीनंतर प्रत्येक आसनासाठी स्वतंत्र, डिजिटल सहीने संरक्षित QR ई-पास मिळतो. बनावट किंवा बदललेला QR "अवैध" दाखवतो.</li>' +
+    '<li>एका QR कोडवर फक्त एकदाच प्रवेश मिळतो. आपला ई-पास सोशल मीडियावर टाकू नका.</li></ul>' +
 
     '<div class="warn"><h3 style="margin-top:0">⚠ फसवणुकीपासून सावध राहा</h3><ul>' +
-    '<li>आयोजक कधीही फोन, SMS किंवा WhatsApp वर <b>OTP, UPI PIN, CVV किंवा कार्ड तपशील विचारत नाहीत.</b></li>' +
+    '<li>आयोजक कधीही फोन, SMS किंवा WhatsApp वर <b>OTP, UPI PIN किंवा कार्ड तपशील विचारत नाहीत.</b></li>' +
     '<li>पैसे <b>मिळवण्यासाठी</b> UPI PIN टाकावा लागत नाही. "पैसे परत पाठवतो" म्हणून कोणी PIN मागितल्यास ती फसवणूक आहे.</li>' +
-    '<li>तिकीट फक्त या अधिकृत वेबसाइटवरूनच बुक करा. इतर लिंक, QR कोड किंवा व्यक्तिगत खात्यावर पैसे पाठवू नका.</li>' +
-    '<li>पेमेंट विंडोवर "Razorpay" व आयोजकाचे नाव (' + esc(S.init ? S.init.app.ORGANISER : c.name) + ') दिसत असल्याची खात्री करा.</li>' +
+    '<li>"Collect / Request" विनंती आल्यास ती स्वीकारू नका; पैसे फक्त वरील QR / UPI आयडीवर स्वतः पाठवा.</li>' +
     '<li>ऑनलाइन फसवणूक झाल्यास त्वरित राष्ट्रीय सायबर हेल्पलाइन <b>1930</b> वर कॉल करा किंवा <b>cybercrime.gov.in</b> वर तक्रार करा.</li></ul></div>' +
 
-    '<h3>७. पेमेंट अयशस्वी झाल्यास / पैसे कापले पण तिकीट मिळाले नाही</h3>' +
-    '<ul><li>पुन्हा पैसे भरण्यापूर्वी ५ मिनिटे थांबा आणि "माझे तिकीट शोधा" मध्ये बुकिंग आयडी व मोबाईल क्रमांक टाकून तपासा.</li>' +
-    '<li>तिकीट न मिळता रक्कम कापली गेली असल्यास ती ५–७ कामकाजाच्या दिवसांत मूळ पेमेंट पद्धतीने परत केली जाते.</li>' +
-    '<li>तक्रार करताना बुकिंग आयडी व Razorpay पेमेंट आयडी (pay_…) सोबत ठेवा.</li></ul>' +
+    '<h3>५. पेमेंट केले पण अडचण आली तर</h3>' +
+    '<ul><li>पैसे भरले पण UTR टाकण्यापूर्वी वेळ संपली, तरी लगेच "माझी शेवटची बुकिंग" मधून UTR टाका; आसन उपलब्ध असल्यास स्वीकारले जाईल.</li>' +
+    '<li>आसन न मिळता पैसे गेले असल्यास किंवा पेमेंट नाकारले असल्यास UTR व बुकिंग आयडीसह संपर्क साधा; पडताळणीनंतर रक्कम परत केली जाईल.</li>' +
+    '<li>पुन्हा पैसे भरण्यापूर्वी "माझे तिकीट / ई-पास शोधा" मध्ये स्थिती नक्की तपासा.</li></ul>' +
 
     '<h3>संपर्क</h3><p>' + esc(c.name) + '<br>' + esc(c.place) +
     (c.phone ? '<br>फोन: ' + esc(c.phone) : '') + (c.email ? '<br>ई-मेल: ' + esc(c.email) : '') + '</p>' +
@@ -787,17 +977,18 @@ function openSafety(){
   $('policyModal').querySelector('.sheet').scrollTop = 0;
 }
 
-/* policies (shown in footer; Razorpay asks for these on the website) */
+/* policies (shown in footer) */
 function openPolicy(){
   var c = CONTACT;
   $('policyBody').innerHTML =
     '<h2>अटी, नियम व परतावा धोरण</h2>' +
-    '<h3>तिकीट</h3><ul><li>ऑनलाइन पेमेंट यशस्वी झाल्यावरच तिकीट निश्चित होते व QR कोडसह ई-तिकीट मिळते.</li>' +
-    '<li>ई-तिकीट (मोबाईलवर किंवा प्रिंट) प्रवेशद्वारावर दाखवावे. एका QR कोडवर एकदाच प्रवेश मिळेल.</li>' +
+    '<h3>तिकीट</h3><ul><li>आसन निवडल्यानंतर ते ' + ((S.init && S.init.holdMinutes) || 15) + ' मिनिटांसाठी राखीव राहते. या वेळेत UPI पेमेंट करून UTR टाकणे आवश्यक आहे.</li>' +
+    '<li>आयोजकांनी पेमेंट पडताळल्यानंतरच तिकीट निश्चित होते व प्रत्येक आसनासाठी QR ई-पास मिळतो.</li>' +
+    '<li>ई-पास (मोबाईलवर किंवा प्रिंट) प्रवेशद्वारावर दाखवावा. एका QR कोडवर एकदाच प्रवेश मिळेल.</li>' +
     '<li>कलाकार / विद्यार्थी सवलत घेतलेल्या प्रत्येक प्रेक्षकाने ओळखपत्र दाखवणे आवश्यक; ओळखपत्र नसल्यास उर्वरित रक्कम भरावी लागेल.</li></ul>' +
-    '<h3>रद्द व परतावा</h3><ul><li>एकदा बुक झालेले तिकीट रद्द किंवा बदलता येणार नाही.</li>' +
-    '<li>प्रयोग रद्द झाल्यास संपूर्ण रक्कम मूळ पेमेंट पद्धतीने परत केली जाईल.</li>' +
-    '<li>पैसे कापले गेले पण तिकीट मिळाले नाही, तर रक्कम ५–७ कामकाजाच्या दिवसांत परत केली जाईल.</li></ul>' +
+    '<h3>रद्द व परतावा</h3><ul><li>एकदा निश्चित झालेले तिकीट रद्द किंवा बदलता येणार नाही.</li>' +
+    '<li>प्रयोग रद्द झाल्यास संपूर्ण रक्कम परत केली जाईल.</li>' +
+    '<li>पेमेंट नाकारले गेले किंवा आसन न मिळता पैसे गेले असल्यास, पडताळणीनंतर रक्कम त्याच UPI खात्यात परत केली जाईल.</li></ul>' +
     '<h3>संपर्क</h3><p>' + esc(c.name) + '<br>' + esc(c.place) +
     (c.phone ? '<br>फोन: ' + esc(c.phone) : '') + (c.email ? '<br>ई-मेल: ' + esc(c.email) : '') + '</p>' +
     '<div class="acts"><button class="btn" type="button" onclick="closeModal(\'policyModal\')">बंद करा</button></div>';
@@ -813,42 +1004,15 @@ function renderPriceCards(d){
   }).join('');
 }
 
-function ticketHtml(t){
-  var cats = t.seats.map(function(s){ return s.category; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).join(', ');
-  var baseTotal = t.baseTotal || t.total, disc = t.discountTotal || 0;
-  var nConc = t.seats.filter(function(s){ return s.discount; }).length;
-  var qr = qrSvg(t.ticketUrl || ('KAF-TICKET:' + t.bookingId));
-  return '<div class="ticket eticket"><div class="th"><span>' + esc(S.init.app.ORGANISER || '') + ' · नववर्ष विशेष · ई-तिकीट</span>' +
-    '<b class="play">' + esc(t.show.title) + '</b><span>' + esc(S.init.app.TITLE) + ', ' + esc(S.init.app.SUBTITLE) + '</span></div><div class="tb">' +
-    '<div class="qr">' + qr + '<small>प्रवेशद्वारावर हा QR कोड स्कॅन करून घ्या</small></div>' +
-    '<div class="bid">' + esc(t.bookingId) + '</div><div class="kv">' +
-    '<span>दिनांक / वेळ</span><span><b>' + esc(t.show.date) + (t.show.time ? ' · ' + esc(t.show.time) : '') + '</b></span>' +
-    '<span>नाव</span><span>' + esc(t.name) + '</span>' +
-    '<span>मोबाईल</span><span>' + esc(t.mobile) + '</span>' +
-    '<span>आसन</span><span class="tchips">' + t.seats.map(function(s){ return '<i>' + esc(s.id) + '</i>'; }).join('') + '</span>' +
-    '<span>श्रेणी</span><span>' + esc(cats) + '</span>' +
-    (disc ? '<span>मूळ रक्कम</span><span>' + money(baseTotal) + '</span>' +
-            '<span>सवलत</span><span style="color:#17803f;font-weight:700">− ' + money(disc) + ' (' + esc(t.concession) + (t.concessionDetail ? ' – ' + esc(t.concessionDetail) : '') + ', ' + tk(nConc) + ')</span>' : '') +
-    '<span>भरलेली रक्कम</span><span><b>' + money(t.total) + '</b> <span class="paid">✔ PAID</span></span>' +
-    (t.paymentId ? '<span>पेमेंट आयडी</span><span style="font-family:Consolas,monospace;font-size:12.5px">' + esc(t.paymentId) + '</span>' : '') +
-    '<span>पेमेंट वेळ</span><span>' + esc(t.paidAt || t.bookedAt) + '</span></div></div>' +
-    '<div class="tnote">हे ई-तिकीट प्रवेशद्वारावर दाखवा.' + (disc ? ' सवलत घेतलेल्या प्रेक्षकांनी कलाकार / विद्यार्थी ओळखपत्र सोबत आणणे आवश्यक.' : '') +
-    (CONTACT.phone ? ' संपर्क: ' + esc(CONTACT.phone) : '') + '</div></div>';
-}
-
 /* ---------------- find ticket ---------------- */
 function openFind(){ $('ferr').style.display = 'none'; $('findModal').classList.add('on'); }
 function findTicket(ev){
   ev.preventDefault();
   var e = $('ferr'), b = $('findBtn'); e.style.display = 'none'; b.disabled = true;
-  api('find', { bookingId:$('fid').value.trim(), mobile:$('fmob').value.replace(/\D/g, '') }).then(function(r){
+  var mob = $('fmob').value.replace(/\D/g, '');
+  api('find', { bookingId:$('fid').value.trim(), mobile:mob }).then(function(r){
     if (!r.ok) { e.textContent = r.message; e.style.display = 'block'; return; }
-    closeModal('findModal');
-    $('ticketPrint').innerHTML = ticketHtml(r);
-    $('shareBox').innerHTML = shareHtml(r);
-    $('bookForm').style.display = 'none'; $('bookDone').style.display = '';
-    $('bookDone').querySelector('.ok').textContent = '🎟 आपले ई-तिकीट';
-    $('bookModal').classList.add('on');
+    closeModal('findModal'); r.mobile = mob; showStatus(r);
   }).catch(function(err){ e.textContent = explain(err); e.style.display = 'block'; })
     .then(function(){ b.disabled = false; });
 }
@@ -861,8 +1025,7 @@ function loadBooked(){
     if (!S.show || S.show.id !== id || !r.ok) return;
     S.booked = {}; r.seats.forEach(function(x){ S.booked[x] = true; });
     S.held = {}; (r.held || []).forEach(function(x){ S.held[x] = true; });
-    if (S.paying) { S.paying.seats.forEach(function(x){ delete S.held[x]; }); }      // my own hold
-    var lost = S.paying ? [] : S.selected.filter(function(x){ return S.booked[x] || S.held[x]; });
+    var lost = S.selected.filter(function(x){ return S.booked[x] || S.held[x]; });
     if (lost.length) {
       S.selected = S.selected.filter(function(x){ return !S.booked[x] && !S.held[x]; });
       toast('आसन ' + lost.join(', ') + ' नुकतेच दुसऱ्या प्रेक्षकाने बुक केले.');
@@ -889,8 +1052,7 @@ function start(){
     $('appSub').textContent = d.app.SUBTITLE + ' · ऑनलाइन तिकीट बुकिंग';
     $('foot').textContent = d.app.TITLE + ', ' + d.app.SUBTITLE + ' · एकूण ' + d.totalSeats + ' आसने · आयोजक: ' + (d.app.ORGANISER || '');
     setupConcessionUI(d); renderPriceCards(d);
-    if (d.testMode) $('testbar').style.display = 'block';
-    if (!d.paymentsReady) { $('testbar').textContent = 'ऑनलाइन पेमेंट अजून सुरू झालेले नाही. (Admin: Apps Script Script properties मध्ये RAZORPAY_KEY_ID व RAZORPAY_KEY_SECRET लावा.)'; $('testbar').style.display = 'block'; }
+    if (myList().length) $('myBkBtn').style.display = '';
     drawMap(); applyZoom();
     var sel = $('showSel');
     if (!d.shows.length) { sel.innerHTML = '<option>सध्या प्रयोग उपलब्ध नाही</option>'; setStatus('Admin: add a show in the "Shows" sheet with Active = YES.', true); return; }
