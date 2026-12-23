@@ -277,6 +277,11 @@
   .pp{background:#5f259f!important}
   .upibtn2{display:block;background:#fff;color:#5f259f;border:1.5px solid #5f259f;text-decoration:none;border-radius:12px;padding:10px;font-weight:700;margin:6px 0}
   .deskhint{font-size:13px;color:var(--muted);background:var(--paper);border-radius:10px;padding:8px;margin:6px 0}
+  .payopt{border:1.5px solid var(--line);border-radius:14px;padding:10px 10px 12px;margin:8px 0;background:#fff}
+  .payopt .ph{font-weight:800;color:var(--maroon);font-size:15px;margin-bottom:6px}
+  .payor{font-weight:800;color:var(--muted);font-size:13px;margin:2px 0}
+  .qrsave{display:inline-block;margin-top:6px;font:inherit;font-size:12.5px;font-weight:700;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:8px;padding:5px 10px;cursor:pointer}
+  .amtrow{font-family:inherit;font-size:15px}
   .backnote{background:#e8f5e9;color:#1b5e20;border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:700;margin:6px 0}
   .wagroup{display:flex;align-items:center;gap:12px;background:#e8f8ee;border:1.5px solid #25d366;border-radius:14px;padding:12px;margin:10px 0;text-align:left}
   .wagroup .ic{font-size:30px}
@@ -493,16 +498,23 @@
       <div class="sub" id="payInfo"></div>
       <div class="payamt" id="payAmt"></div>
       <div class="timer" id="payTimer"></div>
-      <div><div class="upiqr" id="payQr"></div></div>
-      <div class="apps">PhonePe · Google Pay · Paytm · BHIM किंवा कोणत्याही UPI ॲपने स्कॅन करा</div>
-      <div class="upiid"><span id="payUpi"></span><button type="button" onclick="copyText(S.pay.upiId, this)">कॉपी</button></div>
-      <div class="payee">ॲपमध्ये प्राप्तकर्त्याचे नाव: <b id="payPayee"></b></div>
-      <a class="upibtn pp" id="payBtn" href="#">PhonePe ने पैसे भरा</a>
-      <a class="upibtn2" id="payOther" href="#">इतर UPI ॲप (Google Pay / Paytm / BHIM)</a>
-      <div class="deskhint" id="deskHint">संगणकावर असाल तर वरील QR कोड मोबाईलमधील PhonePe / UPI ॲपने स्कॅन करा. मोबाईलवर हे पान उघडल्यास PhonePe थेट उघडेल.</div>
+      <div class="payopt">
+        <div class="ph">पर्याय १ : QR कोड स्कॅन करा</div>
+        <div><div class="upiqr" id="payQr"></div></div>
+        <div class="apps">कोणत्याही UPI ॲपने (PhonePe, Google Pay, Paytm, BHIM) स्कॅन करा. QR मध्ये रक्कम आधीच भरलेली आहे.</div>
+        <div class="apps">मोबाईलवर हे पान उघडले असल्यास: QR इमेज सेव्ह करा आणि UPI ॲपमध्ये "Scan from gallery / गॅलरीतून स्कॅन" निवडा.
+          <button type="button" class="qrsave" onclick="saveQr()">QR इमेज सेव्ह करा</button></div>
+      </div>
+      <div class="payor">किंवा</div>
+      <div class="payopt">
+        <div class="ph">पर्याय २ : UPI आयडीवर पैसे पाठवा</div>
+        <div class="upiid"><span id="payUpi"></span><button type="button" onclick="copyText(S.pay.upiId, this)">कॉपी</button></div>
+        <div class="upiid amtrow">रक्कम: <span id="payAmt2"></span><button type="button" onclick="copyText(String(S.pay.amount), this)">कॉपी</button></div>
+        <div class="payee">UPI ॲपमध्ये "Pay to UPI ID" निवडून हा आयडी टाका व अचूक रक्कम भरा. प्राप्तकर्त्याचे नाव: <b id="payPayee"></b></div>
+      </div>
       <div class="backnote">✅ पैसे भरल्यानंतर या पानावर परत या आणि खाली UTR टाका.</div>
       <ol class="steps">
-        <li><b>"PhonePe ने पैसे भरा"</b> दाबा. PhonePe उघडेल व रक्कम आधीच भरलेली असेल – फक्त UPI PIN टाका. (QR स्कॅन केल्यासही रक्कम आपोआप येते; ती बदलू नका.)</li>
+        <li>वरीलपैकी एका पर्यायाने <b>अचूक रक्कम</b> भरा (पर्याय १: QR स्कॅन किंवा पर्याय २: UPI आयडी).</li>
         <li>पेमेंट झाल्यावर UPI ॲपमधील व्यवहार तपशीलात <b>UTR / UPI Ref. No. (१२ अंकी)</b> किंवा Transaction ID दिसेल, तो कॉपी करा.</li>
         <li>तो खाली टाकून "UTR सबमिट करा" दाबा. वेळ संपण्यापूर्वी UTR टाकणे आवश्यक आहे.</li>
       </ol>
@@ -820,7 +832,7 @@ function renderAmount(){
   $('amt').innerHTML = '<div><span>मूळ रक्कम (' + tk(S.selected.length) + ')</span><span>' + money(b.base) + '</span></div>' +
     (b.disc ? '<div class="disc"><span>सवलत ' + S.init.concessionPercent + '% (' + tk(b.nConc) + ')</span><span>− ' + money(b.disc) + '</span></div>' : '') +
     '<div class="pay"><span>देय रक्कम</span><span>' + money(b.pay) + '</span></div>';
-  if (!$('confirmBtn').disabled) $('confirmBtn').textContent = '💳 Pay Now – ' + money(b.pay) + ' (PhonePe)';
+  if (!$('confirmBtn').disabled) $('confirmBtn').textContent = '💳 Pay Now – ' + money(b.pay);
 }
 
 function renderSeatList(){
@@ -861,7 +873,7 @@ function confirmBooking(ev){
   if (kind) req.concessionSeats = +$('concSeats').value || 1;
   try { sessionStorage.setItem('kaf_user', JSON.stringify({ name:name, mobile:mobile, email:email })); } catch (e) {}
   var btn = $('confirmBtn');
-  btn.disabled = true; btn.textContent = 'PhonePe उघडत आहे…';
+  btn.disabled = true; btn.textContent = 'आसने राखीव करत आहे…';
   api('hold', { data: JSON.stringify(req) })
     .then(function(o){
       if (!o.ok) {
@@ -878,7 +890,6 @@ function confirmBooking(ev){
       o.seats.forEach(function(id){ S.held[id] = true; });
       S.selected = []; paint();
       showPayStep(o);
-      setTimeout(openPhonePe, 400);           // "Pay Now" opens PhonePe with the amount straight away
     })
     .catch(function(e){ showErr(explain(e)); })
     .then(function(){ btn.disabled = false; renderAmount(); });
@@ -892,16 +903,21 @@ function showPanel(id){
 }
 function isMobile(){ return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent); }
 
-/* PhonePe deep link with the amount filled in. Android: opens the PhonePe app directly (Play Store if not installed). */
-function phonePeLink(upi){
-  var q = String(upi).split('?')[1] || '';
-  var ua = navigator.userAgent;
-  if (/Android/i.test(ua)) return 'intent://pay?' + q + '#Intent;scheme=upi;package=com.phonepe.app;S.browser_fallback_url=' +
-                                 encodeURIComponent('https://play.google.com/store/apps/details?id=com.phonepe.app') + ';end';
-  if (/iPhone|iPad|iPod/i.test(ua)) return 'phonepe://pay?' + q;
-  return upi;
+/* saves the payment QR as an image (to scan it from the gallery in a UPI app) */
+function saveQr(){
+  var svg = $('payQr').querySelector('svg'); if (!svg) return;
+  var img = new Image(), data = new XMLSerializer().serializeToString(svg);
+  img.onload = function(){
+    var c = document.createElement('canvas'), sz = 600; c.width = sz; c.height = sz + 90;
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 20, 20, sz - 40, sz - 40);
+    x.fillStyle = '#201a17'; x.textAlign = 'center'; x.font = '700 30px sans-serif';
+    x.fillText(money(S.pay.amount) + '  ·  ' + S.pay.upiId, sz / 2, sz + 20);
+    x.font = '22px sans-serif'; x.fillText('Booking ' + S.pay.bookingId, sz / 2, sz + 58);
+    var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'UPI_QR_' + S.pay.bookingId + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
 }
-function openPhonePe(){ if (S.pay && isMobile()) location.href = $('payBtn').href; }
 
 function showPayStep(o){
   S.pay = { bookingId:o.bookingId, mobile:o.mobile, amount:o.amount || o.total, upiId:o.upiId, expiresAt:o.expiresAt };
@@ -910,11 +926,7 @@ function showPayStep(o){
   $('payQr').innerHTML = qrSvg(o.upiLink);
   $('payUpi').textContent = o.upiId;
   $('payPayee').textContent = o.payeeName;
-  $('payBtn').href = phonePeLink(o.upiLink);
-  $('payBtn').textContent = 'PhonePe ने ' + money(S.pay.amount) + ' भरा';
-  $('payOther').href = o.upiLink;
-  $('payBtn').style.display = $('payOther').style.display = isMobile() ? 'block' : 'none';
-  $('deskHint').style.display = isMobile() ? 'none' : 'block';
+  $('payAmt2').textContent = money(S.pay.amount);
   $('utr').value = ''; showPErr('');
   showPanel('payStep');
   clearInterval(S.payTimer);
